@@ -1,4 +1,4 @@
-# Props to https://github.com/jontopielski/jontopielski.github.io for a simple generator srcript I could "borrow".
+# Props to https://github.com/jontopielski/jontopielski.github.io for a simple generator script I could "borrow".
 
 from bs4 import BeautifulSoup
 from pathlib import Path
@@ -193,6 +193,7 @@ def inject_project_cards(source_html_file):
             cards_html.append(next_template)
 
         cards_html = "".join(cards_html)
+        # Projects may be "hidden" by removing the respective "projects-generation" section from pregen-index
         inject_html_into_file_at_target(
             cards_html, source_html_file, "index.html", ("projects-generation" + str(category_idx + 1))
         )
