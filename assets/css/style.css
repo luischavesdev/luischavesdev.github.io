@@ -810,7 +810,7 @@ section .container {
   color: var(--edu-header-2);
 }
 
-.experience .exp-button {
+.experience .exp-button .icon {
   fill: var(--unpure-white);
   width: 30px;
   height: 30px;
