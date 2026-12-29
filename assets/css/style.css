@@ -890,10 +890,8 @@ section .container {
   fill: var(--unpure-white);
 }
 
-.exp .project-link:hover,
-.exp .project-link:focus {
+.exp .project-link:hover {
   background: var(--project-tags);
-  color: var(--background-dark);
 }
 
 /*--------------------------------------------------------------
