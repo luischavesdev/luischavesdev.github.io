@@ -55,7 +55,66 @@ def inject_education_panels(source_html_file):
     inject_html_into_file_at_target(education_html, source_html_file, "index.html", "education-generation")
 
 
+def inject_experience_panels(source_html_file):
+    experience_template_html = get_html_at_file_location(TEMPLATES_FOLDER / "experience-panel.html")
+    link_template_html = get_html_at_file_location(TEMPLATES_FOLDER / "project-tag-link.html")
+    role_template_html = get_html_at_file_location(TEMPLATES_FOLDER / "experience-role.html")
+
+    with open(DATA_FOLDER / "experience.json", encoding="utf-8") as json_file:
+        experience_json = json.load(json_file)
+
+    with open(DATA_FOLDER / "projects.json", encoding="utf-8") as json_file:
+        projects_json = json.load(json_file)
+
+    # List of project links
+    project_pages = {project["title"]: project["link"] for category in projects_json for project in category}
+
+    experience_html = []
+    # The json is ordered oldest to newest, so reverse it to show the newest first
+    for company in reversed(experience_json):
+        roles_html = []
+        for role in reversed(company["roles"]):
+            links_html = []
+            for project_title in role["projects"]:
+                if project_title not in project_pages:
+                    print("Project not found in projects.json: " + project_title)
+                    continue
+
+                links_html.append(
+                    link_template_html.format(
+                        data_0=PROJECTS_FOLDER / project_pages[project_title],
+                        data_1=project_title,
+                    )
+                )
+
+            projects_links = ""
+            if links_html:
+                projects_links = "".join(links_html)
+
+            next_role = role_template_html.format(
+                data_0=role["title"],
+                data_1=role["type"],
+                data_2=role["date"],
+                data_3=role["description"],
+                data_4=projects_links,
+            )
+
+            roles_html.append(next_role)
+
+        next_experience = experience_template_html.format(
+            data_0=company["company"],
+            data_1=company["companyURL"],
+            data_2="".join(roles_html),
+        )
+        experience_html.append(next_experience)
+
+    experience_html = "".join(experience_html)
+    inject_html_into_file_at_target(experience_html, source_html_file, "index.html", "experience-generation")
+
+
+# ----------------------------------------
 # --- || Projects Related Injection || ---
+# ----------------------------------------
 
 
 def inject_project_highlights(source_html_file):
@@ -275,8 +334,9 @@ def generate_project_pages():
                 direct_source=True,
             )
 
-
+# -----------------------
 # --- || Utilities || ---
+# -----------------------
 
 
 def get_html_at_file_location(file_location):
@@ -293,7 +353,7 @@ def inject_html_into_file_at_target(
     found_divs = soup.find_all(element_type, id=target_id) if multiple else soup.find(element_type, id=target_id)
 
     if not found_divs:
-        print("Target div not found in the existing HTML.")
+        print(f"Target div not found in the existing HTML '{target_id}'")
         return
 
     if not multiple:
@@ -319,8 +379,9 @@ def clean_generated_stuff():
     for file in os.listdir():
         os.remove(file)
 
-
+# ------------------
 # --- || Main || ---
+# ------------------
 
 
 if __name__ == "__main__":
@@ -337,4 +398,5 @@ if __name__ == "__main__":
         inject_project_highlights(source_to_use)
         inject_skill_panels(source_to_use)
         inject_education_panels(source_to_use)
+        inject_experience_panels(source_to_use)
         inject_project_cards(source_to_use)

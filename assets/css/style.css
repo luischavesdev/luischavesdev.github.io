@@ -37,7 +37,7 @@
   --project-header: var(--lighter-orange);
 
   --edu-header: var(--light-orange);
-  --edu-icon: var(--light-orange);
+  --exp-button: var(--light-orange);
   --edu-header-2: var(--lighter-orange);
 
   --filter-hover: var(--dark-green);
@@ -781,11 +781,11 @@ section .container {
 /*--------------------------------------------------------------
 # Experience
 --------------------------------------------------------------*/
-.edu .section-title {
+.experience .section-title {
   margin-top: 2%;
 }
 
-.edu .icon-box {
+.experience .icon-box {
   text-align: left;
   background: var(--background-light);
   padding: 40px 40px;
@@ -793,35 +793,107 @@ section .container {
   margin: 20px 0px;
 }
 
-.edu .icon-box:hover {
+.experience .icon-box:hover {
   background: var(--background-lighter);
 }
 
-.edu .icon-box h4 {
+.experience .icon-box h4 {
   color: var(--edu-header);
   font-weight: 700;
   margin-bottom: 15px;
   font-size: 24px;
 }
 
-.edu .icon {
-  fill: var(--unpure-white);
-  width: 30px;
-  height: 30px;
-}
-
-.edu .icon:hover {
-  fill: var(--edu-icon);
-}
-
-.edu .icon-box .establishment {
+.experience .icon-box .header2 {
   font-size: 16px;
   margin-bottom: 10px;
   color: var(--edu-header-2);
 }
 
+.experience .exp-button {
+  fill: var(--unpure-white);
+  width: 30px;
+  height: 30px;
+}
+
+.experience .exp-button:hover {
+  fill: var(--exp-button);
+}
+
 .edu .icon-box .description {
   padding-left: 24px;
+}
+
+/* Experience Timeline */
+.exp .timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.exp .timeline li {
+  position: relative;
+  padding: 0 0 30px 30px;
+}
+
+.exp .timeline li:last-child {
+  padding-bottom: 0;
+}
+
+/* Timeline node */
+.exp .timeline li::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--unpure-white);
+}
+
+/* Line to the next node */
+.exp .timeline li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 23px;
+  bottom: 0;
+  left: 4px;
+  width: 2px;
+  background: var(--muted-green);
+}
+
+.exp .timeline .description {
+  padding-left: 0;
+}
+
+.exp .project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.exp .project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 15px;
+  border: 2px solid var(--project-tags);
+  border-radius: 10px;
+  color: var(--unpure-white);
+  transition: all 0.3s ease-in-out;
+}
+
+.exp .project-link .icon {
+  width: 16px;
+  height: 16px;
+  fill: var(--unpure-white);
+}
+
+.exp .project-link:hover,
+.exp .project-link:focus {
+  background: var(--project-tags);
+  color: var(--background-dark);
 }
 
 /*--------------------------------------------------------------

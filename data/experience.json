@@ -1,0 +1,39 @@
+[
+	{
+		"company": "Sound Particles",
+		"companyURL": "https://soundparticles.com/",
+		"roles": [
+			{
+				"title": "Software Developer",
+				"type": "Internship",
+				"date": "Feb 2022 - Jun 2022",
+				"description": "Researched and helped develop binaural solutions for audio plugins. This was done exclusively in an Apple environment, which entails specific technologies such as Swift and Objective-C, although the bulk of development was carried out using C++.",
+				"projects": [
+					"Binaural Plugin"
+				]
+			}
+		]
+	},
+	{
+		"company": "Mindera",
+		"companyURL": "https://mindera.com/",
+		"roles": [
+			{
+				"title": "Game Developer",
+				"type": "Internship",
+				"date": "Jan 2024 - Jul 2024",
+				"description": "Was brought into an internal game project in order to develop new mechanics and rework already existing ones. This translates to the creation of both a dodge roll and charge shot mechanics, as well as rebuilding the powerup system to be more in line with systems like in Risk of Rain.",
+				"projects": [
+					"Metallic Mayhem"
+				]
+			},
+			{
+				"title": "Game Developer",
+				"type": "Full-time",
+				"date": "Mar 2025 - Present",
+				"description": "Being part of the gaming vertical of Mindera, project allocation varies, but they tend to share a dependency on a given game engine. Some of the worked on projects include: defence industry related simulation work, internal game projects, custom SDK for 2K, etc... ",
+				"projects": []
+			}
+		]
+	}
+]
