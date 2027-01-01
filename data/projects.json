@@ -311,6 +311,37 @@
 				"Godot",
 				"Git"
 			]
+		},
+		{
+			"title": "Cut the Crab",
+			"link": "cutcrab.html",
+			"projectURL": "https://franciscorp.itch.io/cut-the-crab",
+			"bannerURL": "cutcrab-banner.jpg",
+			"bannerAlt": "Cut the Crab banner",
+			"filters": [
+				"godot",
+				"jam"
+			],
+			"context": "Game Jam",
+			"contextURL": "",
+			"date": "2025",
+			"teamSize": "4",
+			"duration": "2 days",
+			"employment": "Fullest-time",
+			"tldr": [
+				"Projectiles based arena fighter.",
+				"Developed in Godot.",
+				"Made for GGJ 2025, with \"Bubbles\" as a theme.",
+				"Developed the concept as well as the physics of the shooting meter.",
+				"Handled the sound design and its implementation.",
+				"Standard hat switching of a game jam, as per usual."
+			],
+			"tags": [
+				"Gameplay Programming",
+				"Godot",
+				"Git",
+				"Sound Design"
+			]
 		}
 	],
 	[
