@@ -870,34 +870,92 @@
     </div>
     <div class="row">
      <div class="col-lg-12 d-flex justify-content-center projects-filters">
-      <ul id="filters1">
-       <li class="filter-active" data-filter="*">
-        All
-       </li>
-       <li data-filter=".filter-professional">
-        Professional
-       </li>
-       <li data-filter=".filter-student">
-        Student
-       </li>
-       <li data-filter=".filter-jam">
-        Jam
-       </li>
-       <li data-filter=".filter-unreal">
-        Unreal
-       </li>
-       <li data-filter=".filter-unity">
-        Unity
-       </li>
-       <li data-filter=".filter-godot">
-        Godot
-       </li>
-       <li data-sort-value="chronological">
-        By Date
-       </li>
-      </ul>
+      <div id="filters1">
+       <div class="filter-groups">
+        <button aria-expanded="false" class="filter-toggle" data-group="context" type="button">
+         Context:
+         <span>
+          Any
+         </span>
+        </button>
+        <button aria-expanded="false" class="filter-toggle" data-group="engine" type="button">
+         Engine:
+         <span>
+          Any
+         </span>
+        </button>
+        <button aria-expanded="false" class="filter-toggle" data-group="sort" type="button">
+         Sort by:
+         <span>
+          Relevance
+         </span>
+        </button>
+       </div>
+       <ul class="filter-options" data-group="context" hidden="">
+        <li>
+         <button class="filter-active" data-filter="" type="button">
+          Any
+         </button>
+        </li>
+        <li>
+         <button data-filter=".filter-professional" type="button">
+          Professional
+         </button>
+        </li>
+        <li>
+         <button data-filter=".filter-student" type="button">
+          Student
+         </button>
+        </li>
+        <li>
+         <button data-filter=".filter-jam" type="button">
+          Jam
+         </button>
+        </li>
+        <li>
+         <button data-filter=".filter-exercise" type="button">
+          Exercise
+         </button>
+        </li>
+       </ul>
+       <ul class="filter-options" data-group="engine" hidden="">
+        <li>
+         <button class="filter-active" data-filter="" type="button">
+          Any
+         </button>
+        </li>
+        <li>
+         <button data-filter=".filter-unreal" type="button">
+          Unreal
+         </button>
+        </li>
+        <li>
+         <button data-filter=".filter-unity" type="button">
+          Unity
+         </button>
+        </li>
+        <li>
+         <button data-filter=".filter-godot" type="button">
+          Godot
+         </button>
+        </li>
+       </ul>
+       <ul class="filter-options" data-group="sort" hidden="">
+        <li>
+         <button class="filter-active" data-sort="relevance" type="button">
+          Relevance
+         </button>
+        </li>
+        <li>
+         <button data-sort="newest" type="button">
+          Newest
+         </button>
+        </li>
+       </ul>
+      </div>
      </div>
     </div>
+    <!-- https://github.com/luischavesdev/luischavesdev/blob/main/img/http.png -->
     <div class="row projects-isotope1" id="projects-generation1">
      <div class="col-lg-4 col-md-6 projects-item proj-item1 filter-unity filter-professional">
       <h4 class="proj-name" data-chrono-order="1" data-custom-order="0">
@@ -1110,6 +1168,9 @@
       </div>
      </div>
     </div>
+    <p class="projects-empty" hidden="" id="projects-empty1">
+     Sorry, exploration path not valid on this one.
+    </p>
    </div>
    <div class="proj2 container">
     <div class="section-title">
@@ -1119,26 +1180,79 @@
     </div>
     <div class="row">
      <div class="col-lg-12 d-flex justify-content-center projects-filters">
-      <ul id="filters2">
-       <li class="filter-active" data-filter="*">
-        All
-       </li>
-       <li data-filter=".filter-professional">
-        Professional
-       </li>
-       <li data-filter=".filter-exercise">
-        Exercises
-       </li>
-       <li data-filter=".filter-cpp">
-        C++
-       </li>
-       <li data-filter=".filter-mobile">
-        Mobile
-       </li>
-       <li data-sort-value="chronological">
-        By Date
-       </li>
-      </ul>
+      <div id="filters2">
+       <div class="filter-groups">
+        <button aria-expanded="false" class="filter-toggle" data-group="context" type="button">
+         Context:
+         <span>
+          Any
+         </span>
+        </button>
+        <button aria-expanded="false" class="filter-toggle" data-group="tech" type="button">
+         Tech:
+         <span>
+          Any
+         </span>
+        </button>
+        <button aria-expanded="false" class="filter-toggle" data-group="sort" type="button">
+         Sort by:
+         <span>
+          Relevance
+         </span>
+        </button>
+       </div>
+       <ul class="filter-options" data-group="context" hidden="">
+        <li>
+         <button class="filter-active" data-filter="" type="button">
+          Any
+         </button>
+        </li>
+        <li>
+         <button data-filter=".filter-professional" type="button">
+          Professional
+         </button>
+        </li>
+        <li>
+         <button data-filter=".filter-exercise" type="button">
+          Exercise
+         </button>
+        </li>
+       </ul>
+       <ul class="filter-options" data-group="tech" hidden="">
+        <li>
+         <button class="filter-active" data-filter="" type="button">
+          Any
+         </button>
+        </li>
+        <li>
+         <button data-filter=".filter-cpp" type="button">
+          C++
+         </button>
+        </li>
+        <li>
+         <button data-filter=".filter-mobile" type="button">
+          Mobile
+         </button>
+        </li>
+        <li>
+         <button data-filter=".filter-panda3d" type="button">
+          Panda3D
+         </button>
+        </li>
+       </ul>
+       <ul class="filter-options" data-group="sort" hidden="">
+        <li>
+         <button class="filter-active" data-sort="relevance" type="button">
+          Relevance
+         </button>
+        </li>
+        <li>
+         <button data-sort="newest" type="button">
+          Newest
+         </button>
+        </li>
+       </ul>
+      </div>
      </div>
     </div>
     <div class="row projects-isotope2" id="projects-generation2">
@@ -1269,6 +1383,9 @@
       </div>
      </div>
     </div>
+    <p class="projects-empty" hidden="" id="projects-empty2">
+     Sorry, exploration path not valid on this one.
+    </p>
    </div>
    <footer id="footer-generation">
     <div class="d-flex justify-content-center">

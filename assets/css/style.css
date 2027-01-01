@@ -911,23 +911,44 @@ section .container {
   padding: 2px 15px;
 }
 
+.projects .projects-filters ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
 .projects .projects-filters li {
-  cursor: pointer;
   display: inline-block;
+}
+
+.projects .projects-filters button {
+  cursor: pointer;
   padding: 8px 16px 10px 16px;
   font-size: 14px;
   font-weight: 600;
   line-height: 1;
   margin: 0 3px 10px 3px;
+  border: none;
   border-radius: 4px;
   text-transform: uppercase;
+  color: var(--unpure-white);
+  outline: 0;
   background: rgba(255, 255, 255, 0.1);
   transition: all 0.3s ease-in-out;
 }
 
-.projects .projects-filters li:hover,
-.projects .projects-filters li.filter-active {
+.projects .projects-filters button:hover,
+.projects .projects-filters button.filter-active,
+.projects .projects-filters .filter-toggle[aria-expanded="true"] {
   background: var(--filter-hover);
+}
+
+.projects .projects-filters .filter-toggle span {
+  color: var(--light-orange);
+}
+
+.projects .projects-empty {
+  text-align: center;
 }
 
 .projects .projects-item {
@@ -1084,7 +1105,7 @@ section .container {
   background-color: black;
 }
 
-#secret .message h1{
+#secret .message h1 {
   font-family: "Press Start 2P", sans-serif;
   text-align: center;
   font-size: 1.5vw;
@@ -1094,11 +1115,11 @@ section .container {
   margin-right: 12vw;
 }
 
-#secret .moblin img{
+#secret .moblin img {
   padding-bottom: 1vw;
 }
 
-#secret .rupee-button{
+#secret .rupee-button {
   background-image: url(../img/rupee.jpg);
   background-repeat: no-repeat;
   background-size: contain;
@@ -1108,6 +1129,6 @@ section .container {
   height: 3vw;
 }
 
-#secret .rupee{
+#secret .rupee {
   padding-bottom: 8vw;
 }

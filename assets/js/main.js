@@ -149,44 +149,64 @@ function footerDateManagement() {
   }
 }
 
-function setupIsotopes(ammount) {
-  for (let i = 0; i < ammount; ++i) {
-    let stringIndex = (i + 1).toString()
+// This matches data-sort in the html and whats set in project-ordering
+const projectSorts = {
+  relevance: { sortBy: 'custom', sortAscending: true },
+  newest: { sortBy: 'chronological', sortAscending: true }
+};
 
-    let isotopeRef = new Isotope('.projects-isotope' + stringIndex, {
-      itemSelector: '.proj-item' + stringIndex,
+function setupIsotopes(amount) {
+  for (let i = 1; i <= amount; ++i) {
+    const filters = document.querySelector('#filters' + i);
+    const emptyMessage = document.querySelector('#projects-empty' + i);
+    const toggles = filters.querySelectorAll('.filter-toggle');
+    const optionLists = filters.querySelectorAll('.filter-options');
+
+    const isotopeRef = new Isotope('.projects-isotope' + i, {
+      itemSelector: '.proj-item' + i,
       layoutMode: 'fitRows',
+      sortBy: 'custom',
       getSortData: {
-        custom: function (itemElem) {
-          return parseFloat(itemElem.querySelector('.proj-name').getAttribute('data-custom-order'));
-        },
-        chronological: function (itemElem) {
-          return parseFloat(itemElem.querySelector('.proj-name').getAttribute('data-chrono-order'));
-        }
+        custom: (item) => parseFloat(item.querySelector('.proj-name').getAttribute('data-custom-order')),
+        chronological: (item) => parseFloat(item.querySelector('.proj-name').getAttribute('data-chrono-order'))
       }
     });
 
-    let filtersElem = document.querySelectorAll('#filters' + stringIndex + ' li');
-
-    for (let i = 0; i < filtersElem.length; ++i) {
-      let filter = filtersElem[i];
-
-      filter.addEventListener('click', function (event) {
-        document.querySelector('#filters' + stringIndex + ' .filter-active').classList.remove('filter-active');
-        event.target.classList.add('filter-active');
-
-        let sortValue = event.target.getAttribute('data-sort-value');
-        let filterValue = event.target.getAttribute('data-filter');
-
-        if (sortValue != undefined) { // Chronological: sort by year and show all 
-          isotopeRef.arrange({ sortBy: sortValue });
-          isotopeRef.arrange({ filter: "*" });
-        } else { // Default: custom sort and show according to filter 
-          isotopeRef.arrange({ sortBy: "custom" });
-          isotopeRef.arrange({ filter: filterValue });
-        }
+    function applyFilters() {
+      let filter = '';
+      // Multiple filters can be active
+      filters.querySelectorAll('.filter-active[data-filter]').forEach((option) => {
+        filter += option.getAttribute('data-filter');
       });
+      const sort = filters.querySelector('.filter-active[data-sort]').getAttribute('data-sort');
+
+      isotopeRef.arrange({ filter: filter || '*', ...projectSorts[sort] });
+      emptyMessage.hidden = isotopeRef.filteredItems.length > 0;
     }
 
+    // Setup logic on toggle click
+    toggles.forEach((toggle) => {
+      toggle.addEventListener('click', () => {
+        const open = toggle.getAttribute('aria-expanded') !== 'true';
+        toggles.forEach((other) => other.setAttribute('aria-expanded', open && other === toggle));
+        optionLists.forEach((list) => {
+          list.hidden = !(open && list.dataset.group === toggle.dataset.group);
+        });
+      });
+    });
+
+    // Setup logic on option click
+    optionLists.forEach((list) => {
+      const label = filters.querySelector('.filter-toggle[data-group="' + list.dataset.group + '"] span');
+
+      list.querySelectorAll('button').forEach((option) => {
+        option.addEventListener('click', () => {
+          list.querySelector('.filter-active').classList.remove('filter-active');
+          option.classList.add('filter-active');
+          label.textContent = option.textContent.trim();
+          applyFilters();
+        });
+      });
+    });
   }
 }
